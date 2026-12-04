@@ -5,7 +5,6 @@
 // Extra for Experts:
 // - describe what you did to take this project "above and beyond"
 
-const zoomFactor = 10;
 let gameState = "startScreen";
 let lowerPixelFont;
 let canvasWidth = 1400, canvasHeight = 900;
@@ -36,23 +35,28 @@ function startScreen() {
 
 // https://www.youtube.com/watch?v=ZoqPQ0sFo6A
 function generateMap() {
+  // for (let x = 0; x < width; x++) {
+  //   for (let y = 0;y < height; y++) {
+  //     let noiseValue = noise(x/zoomFactor, y/zoomFactor);
+  //     let terrainColor;
+  //     if (noiseValue < 0.4) {
+  //       terrainColor = (0, 0, 255);
+  //     }
+  //     else if (noiseValue < 0.5) {
+  //       terrain = (255, 255, 0);
+  //     }
+  //     else if (noiseValue < 0.7) {
+  //       terrain = (0, 255, 0);
+  //     }
+  //     else {
+  //       terrainColor = (0, 100, 100);
+  //     }
+  //     set(x, y, terrainColor);
+  //   }
+  // }
   for (let x = 0; x < width; x++) {
     for (let y = 0;y < height; y++) {
-      let noiseValue = noise(x/zoomFactor, y/zoomFactor);
-      let terrainColor;
-      if (noiseValue < 0.4) {
-        terrainColor = (0, 0, 255);
-      }
-      else if (noiseValue < 0.5) {
-        terrain = (255, 255, 0);
-      }
-      else if (noiseValue < 0.7) {
-        terrain = (0, 255, 0);
-      }
-      else {
-        terrainColor = (0, 100, 100);
-      }
-      set(x, y, terrainColor);
+      
     }
   }
 }
