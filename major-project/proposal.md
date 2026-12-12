@@ -1,7 +1,7 @@
 # Proposal Mini Golf
 
 ## Description
-An 9 hole mini golf game. As the levels go on they become harder. The run ends when you go too far over par, and the goal is to clear as many holes as you can. 
+A 9 hole mini golf game. As the levels go on they become harder. The run ends when you go too far over par, and the goal is to clear as many holes as you can. 
 
 ## Need to have
 - Drag and release to shoot the ball, with a line to show where you're aiming. 
