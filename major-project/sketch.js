@@ -17,10 +17,11 @@ function setup() {
 
   engine = Engine.create();
 
-  box = Bodies.rectangle(700, 100, 80, 80);
-  ground = Bodies.rectangle(700, 880, 1400, 40, { isStatic: true });
+  box = Bodies.rectangle(700, 100, 80, 80, { restitution: 0.5 });
+  ball = Bodies.circle(500, 200, 40, { restitution: 0.75 });
+  ground = Bodies.rectangle(700, 880, 1400, 200, { isStatic: true });
 
-  Composite.add(engine.world, [box, ground]);
+  Composite.add(engine.world, [box, ball, ground]);
 }
 
 function draw() {
@@ -35,9 +36,15 @@ function draw() {
   rect(0, 0, 80, 80);
   pop();
 
+  push();
+  translate(ball.position.x, ball.position.y);
+  rotate(ball.angle);
+  circle(0, 0, 40*2);
+  pop();
+
   // draw the ground
   rectMode(CENTER);
-  rect(ground.position.x, ground.position.y, 1400, 40);
+  rect(ground.position.x, ground.position.y, 1400, 200);
 }
 
 
