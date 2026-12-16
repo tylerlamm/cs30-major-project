@@ -16,7 +16,10 @@ function setup() {
   createCanvas(1400, 900);
 
   engine = Engine.create();
+  engine.gravity.y = 0;
+  engine.gravity.x = 0;
 
+  walls = Bodies.rectangle(400, 400, 300, 0);
   box = Bodies.rectangle(700, 100, 80, 80, { restitution: 0.5 });
   ball = Bodies.circle(500, 200, 40, { restitution: 0.75 });
   ground = Bodies.rectangle(700, 880, 1400, 200, { isStatic: true });
@@ -28,6 +31,13 @@ function draw() {
   background(220);
 
   Engine.update(engine);
+
+  push();
+  translate(walls.position.x, walls.position.y);
+  rotate(walls.angle);
+  rectMode(CENTER);
+  rect(0, 0, 300, 0);
+  pop();
 
   push();
   translate(box.position.x, box.position.y);
